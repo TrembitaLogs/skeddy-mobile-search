@@ -1,6 +1,12 @@
 # Skeddy Search
 
-Device-side Android app for the Skeddy driver platform — runs on a dedicated device, polls the Skeddy backend for ride offers, applies driver-defined filters, and surfaces matching offers in real time.
+Android search client for the [Skeddy platform](https://github.com/TrembitaLogs/skeddy-backend). It runs on a dedicated device, applies driver preferences locally and reports ride offers to the backend. Drivers manage searches through the separate [main app](https://github.com/TrembitaLogs/skeddy-mobile-main).
+
+## How offers are processed
+
+- [RideFilter](app/src/main/java/com/skeddy/filter/RideFilter.kt) evaluates offers against driver preferences. The [filter tests](app/src/test/java/com/skeddy/filter/RideFilterTest.kt) show which offers qualify.
+- [RideDataMapper](app/src/main/java/com/skeddy/network/models/RideDataMapper.kt) converts ride data into the reporting format.
+- [SkeddyApi](app/src/main/java/com/skeddy/network/SkeddyApi.kt) defines the calls for reporting rides and sending device heartbeats.
 
 ## Stack
 
